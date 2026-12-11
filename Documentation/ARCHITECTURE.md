@@ -62,7 +62,10 @@ Each assembly lives under `UnityProject/Assets/DXR/Scripts/<Module>/` with `root
 
 | Assembly Name | Root Namespace | References | Purpose |
 | :--- | :--- | :--- | :--- |
-| `DXR.Core` | `DXR.Core` | *(none)* | Logging, error handling, telemetry structs, interfaces, quality profiles, service contracts. |
+| `DXR.Core` | `DXR.Core` | *(none)* | Logging, error handling, telemetry structs, cockpit/camera/mirror/vehicle interfaces, quality profiles, service contracts. |
+| `DXR.Cockpit` | `DXR.Cockpit` | `DXR.Core` | Original 3D RHD cockpit builder, URP PBR material catalog, `DriverCameraRig`, `RightSideMirrorRenderer`, `SteeringWheelVisual`, `ManualShifterVisual`, `DashboardAssembly`, `CockpitRig`. |
+| `DXR.Cockpit.Editor` | `DXR.Cockpit.Editor` | `DXR.Core`, `DXR.Cockpit` | Editor-only deterministic scene generator, PBR material/RenderTexture asset creator, and Android ARM64 PlayerSettings configurator. |
+| `DXR.Cockpit.Tests.EditMode` | `DXR.Cockpit.Tests.EditMode` | `DXR.Core`, `DXR.Cockpit`, `DXR.Cockpit.Editor` | NUnit EditMode validation suite for hierarchy, PBR materials, RHD camera bounds, RenderTexture mirror, and Android config. |
 | `DXR.Input` | `DXR.Input` | `DXR.Core`, `Unity.InputSystem` | Mobile touch controls, H-pattern shifter gestures, steering wheel/tilt/buttons, camera switches. |
 | `DXR.Vehicle` | `DXR.Vehicle` | `DXR.Core` | Physics, engine, clutch, manual gearbox, steering, brakes, wheels, audio, dashboard, cluster, lights. |
 | `DXR.Environment` | `DXR.Environment` | `DXR.Core` | Day/night sun & moon cycles, skybox blending, weather, road chunks, traffic pooling, exterior lights. |

@@ -50,52 +50,42 @@ When opening `UnityProject/` in Unity 6 LTS, create three URP Pipeline Assets un
 
 ---
 
-## 4. First-Time Unity Editor Initialization Steps
+## 4. Unity 6 LTS Editor Initialization & Phase 1 Scene Generation Steps
 
 1. Install **Unity Hub** and **Unity 6 LTS (`6000.0.x`)** with the **Android Build Support** module (OpenJDK 17, Android SDK, NDK r27c).
-2. Clone or push this repository (see Section 5 below) and open the `UnityProject/` directory via **Unity Hub → Add project from disk**.
-3. Allow Unity Editor to resolve `Packages/manifest.json` and generate initial `.meta` files and `ProjectSettings/*.asset` files.
-4. Confirm in **Edit → Project Settings → Editor**:
-   - **Asset Serialization Mode:** `Force Text`
-   - **Version Control Mode:** `Visible Meta Files`
-5. Confirm in **Edit → Project Settings → Player → Android**:
-   - **Company Name:** `DXR Studios`
-   - **Product Name:** `DXR Cockpit Simulator`
-   - **Package Name:** `com.dxrstudios.cockpitsimulator`
-   - **Scripting Backend:** `IL2CPP`, **Target Architectures:** `ARM64`
-   - **Color Space:** `Linear`
-   - **Orientation:** `Landscape Left` + `Landscape Right` (Auto-rotation landscape only)
-6. Create the three URP Assets in `Assets/DXR/Settings/URP/` per Section 3 and assign them in **Project Settings → Quality**.
-7. Verify zero compilation errors across all 6 `DXR.*` `.asmdef` assemblies in the Unity Console.
-8. Run a Phase 0 empty-scene smoke build (`File → Build Profiles → Android → Build`) to validate SDK/NDK/IL2CPP toolchain health before starting Phase 1.
+2. Clone or pull `https://github.com/debasiishray-dxr/dxr-cockpit-simulator` and open the `UnityProject/` directory via **Unity Hub → Add project from disk**.
+3. Allow Unity Editor to resolve `Packages/manifest.json` (URP `17.0.4`, Input System `1.13.1`, uGUI `2.0.0`, Test Framework `1.4.6`) and natively generate `.meta` GUIDs and `ProjectSettings/*.asset`.
+4. Confirm zero compilation errors across all 9 `DXR.*` `.asmdef` assemblies in the Unity Console.
+5. Run **`DXR → Phase 1 → Configure Android ARM64 + URP Settings`** in the Unity top menu bar to apply IL2CPP, ARM64, Vulkan + OpenGL ES 3.2, Linear color space, Landscape orientation, Min API 29, and Force Text serialization.
+6. Run **`DXR → Phase 1 → Generate RHD Cockpit Verification Scene`** to deterministically create:
+   - `Assets/DXR/Settings/DXR_CockpitMaterialCatalog.asset` & `DXR_CockpitQualityConfig.asset`
+   - All URP PBR `.mat` assets in `Assets/DXR/Art/Materials/`
+   - `Assets/DXR/Art/Textures/RT_DXR_RightSideMirror.renderTexture`
+   - `Assets/DXR/Scenes/DXR_Phase1_CockpitVerification.unity` (containing `DXR_RHD_Cockpit`, `DriverCameraRig`, real-time `RightSideMirrorRenderer`, and `DXR_HighwayVerificationTrack`)
+7. Run **`DXR → Phase 1 → Validate Active Cockpit Scene`** to confirm zero missing materials, valid RHD camera bounds, active mirror RenderTexture, and mobile polygon budget compliance.
+8. Open **Window → General → Test Runner → EditMode** and click **Run All** to execute `DXR.Cockpit.Tests.EditMode.Phase1CockpitFoundationTests` (9 automated assertions).
+9. Create the three URP Assets in `Assets/DXR/Settings/URP/` per Section 3 and assign them in **Project Settings → Quality**, then run an Android ARM64 smoke build (`File → Build Profiles → Android → Build`) before entering Phase 2.
 
 ---
 
 ## 5. GitHub Integration & Git LFS Workflow
 
-### Current Repository Status (Inspected in Phase 0)
-- **Git Initialized:** No (`.git` directory is not present in the cloud workspace).
-- **Connected GitHub Remote:** None detected (`git remote -v` returned not a git repository).
+### Current Repository Status (Inspected in Phase 1 Pre-Flight)
+- **Target GitHub Repository:** `https://github.com/debasiishray-dxr/dxr-cockpit-simulator`
+- **Git Initialized in Cloud Container:** No (`.git` directory is not present in this cloud workspace).
 - **Direct GitHub Push Access:** Unavailable from this cloud build container.
 
-### Exact Commands to Initialize & Push to GitHub Locally
+### Exact Commands to Commit & Push Phase 1 Locally
 
 ```bash
-# 1. Initialize Git and Git LFS in the project root
-git init
+# If starting from a fresh local clone, copy updated files into your clone of:
+# https://github.com/debasiishray-dxr/dxr-cockpit-simulator.git
+
 git lfs install
-
-# 2. Verify .gitattributes and .gitignore are active
 git status
-
-# 3. Create initial Phase 0 foundation commit
 git add .
-git commit -m "chore(phase-0): establish DXR Cockpit Simulator foundation, docs, and Unity 6 scaffold"
-
-# 4. Connect to your DXR Studios GitHub repository
-git branch -M main
-git remote add origin https://github.com/<your-org-or-user>/dxr-cockpit-simulator.git
-git push -u origin main
+git commit -m "feat(phase-1): implement 3D RHD cockpit blockout, PBR materials, driver camera, RenderTexture mirror, Editor automation, and EditMode tests"
+git push origin main
 ```
 
 ### Branching & Commit Conventions

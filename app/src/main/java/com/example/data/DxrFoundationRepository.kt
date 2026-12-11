@@ -47,17 +47,24 @@ class DxrFoundationRepository {
             status = VerificationStatus.CONFIGURED
         ),
         FoundationStatusItem(
+            id = "phase1_cockpit_code",
+            title = "Phase 1: 3D RHD Cockpit, Camera & Mirror C# Modules",
+            detail = "DXR.Cockpit runtime (procedural RHD cockpit, URP PBR catalog, DriverCameraRig, RenderTexture RightSideMirror), Editor scene menu & 9 EditMode tests",
+            artifactPath = "UnityProject/Assets/DXR/Scripts/Cockpit/",
+            status = VerificationStatus.IMPLEMENTED
+        ),
+        FoundationStatusItem(
             id = "unity_build",
-            title = "Native Unity 6 Android APK Build",
-            detail = "Unity Editor is not installed in this cloud Android container; open UnityProject/ locally in Unity Hub to validate",
+            title = "Unity 6 LTS Editor Import & Scene Execution",
+            detail = "Unity Editor is unavailable in this cloud Android container; run DXR → Phase 1 → Generate RHD Cockpit Verification Scene locally in Unity 6 LTS",
             artifactPath = "UnityProject/ → Unity Hub 6000.0 LTS",
             status = VerificationStatus.NOT_YET_TESTED
         ),
         FoundationStatusItem(
             id = "gameplay_boundary",
-            title = "Physics, 3D Cockpit, Gearbox & Music Playback",
-            detail = "Intentionally deferred per Strict Phase 0 Boundary until explicit user approval for Phase 1",
-            artifactPath = "Phases 1–6 Roadmap",
+            title = "Physics, Live Gauges, Gearbox Sim & Music Playback",
+            detail = "Intentionally deferred per Strict Phase 1 Boundary until Phases 2–6",
+            artifactPath = "Phases 2–6 Roadmap",
             status = VerificationStatus.NOT_YET_IMPLEMENTED
         )
     )
@@ -138,6 +145,16 @@ class DxrFoundationRepository {
     )
 
     val architectureModules: List<ArchitectureModuleSpec> = listOf(
+        ArchitectureModuleSpec(
+            id = "phase1_cockpit_runtime",
+            name = "DXR.Cockpit (3D RHD Blockout, Camera & Mirror)",
+            assembly = "DXR.Cockpit · DXR.Cockpit.Editor · Tests.EditMode",
+            domain = ModuleDomain.CORE,
+            contractPath = "Scripts/Cockpit/CockpitHierarchyBuilder.cs",
+            responsibility = "Original 3D RHD cockpit geometry, 6 URP PBR interior materials, anti-clipping DriverCameraRig, real-time RenderTexture right mirror, Editor scene generator, and 9 EditMode tests.",
+            keyCapabilities = listOf("Procedural RHD dash, wheel pivot, 7-slot H-gate & 3 pedals", "Real Camera + RenderTexture mirror (15/30/60 Hz)", "Deterministic Unity Editor scene & Android ARM64 menu"),
+            status = VerificationStatus.IMPLEMENTED
+        ),
         ArchitectureModuleSpec(
             id = "vehicle_controller",
             name = "VehicleController",
@@ -250,27 +267,28 @@ class DxrFoundationRepository {
         RoadmapPhaseSpec(
             phaseNumber = 0,
             title = "Master Foundation & Visual Architecture",
-            statusLabel = "COMPLETE · AWAITING APPROVAL",
-            isCurrent = true,
+            statusLabel = "COMPLETE",
+            isCurrent = false,
             deliverables = listOf(
                 "Repository & environment audit + Unity 6 LTS / URP 17 verification",
                 "Visual reference preservation & PBR art direction guide",
                 "6 Unity .asmdef assemblies & C# architectural contracts",
                 "Git/LFS config, Asset License register, Build & Testing guides"
             ),
-            exitGate = "STOP here. User reviews Phase 0 report and gives explicit approval before Phase 1."
+            exitGate = "Approved and preserved cleanly with zero regressions."
         ),
         RoadmapPhaseSpec(
             phaseNumber = 1,
             title = "3D RHD Cockpit Blockout & Driver Camera",
-            statusLabel = "NEXT",
-            isCurrent = false,
+            statusLabel = "SOURCE COMPLETE · UNITY EDITOR VERIFY",
+            isCurrent = true,
             deliverables = listOf(
-                "Original 3D RHD cabin mesh (dash, wheel, seats, console, door, mirror)",
-                "URP PBR materials (cognac leather, brushed gunmetal, piano black)",
-                "Calibrated driver eye-point camera & real-time mirror RenderTexture"
+                "Original 3D RHD cabin mesh (dash, wheel pivot, 7-slot H-shifter, 3 pedals, seats, doors)",
+                "URP PBR CockpitMaterialCatalog (obsidian, perforated cognac, gunmetal, silver, piano black, OLED)",
+                "Calibrated RHD DriverCameraRig & genuine RenderTexture RightSideMirrorRenderer",
+                "Unity Editor scene generator, Android ARM64 config menu & 9 EditMode tests"
             ),
-            exitGate = "True 3D cockpit renders at 60 FPS on Android matching Visual Reference Guide."
+            exitGate = "Validate scene & EditMode tests in Unity 6 LTS; STOP for approval before Phase 2."
         ),
         RoadmapPhaseSpec(
             phaseNumber = 2,

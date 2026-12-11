@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">DXR Cockpit</string>
+    <string name="studio_name">DXR Studios</string>
+    <string name="phase_zero_badge">PHASE 0 · FOUNDATION</string>
+    <string name="phase_zero_subtitle">Master Architecture, Visual Reference &amp; Unity 6 LTS Scaffold</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_overview">Overview</string>
+    <string name="nav_visual_ref">Visuals</string>
+    <string name="nav_architecture">Modules</string>
+    <string name="nav_roadmap">Roadmap</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_cockpit_reference">DXR Cockpit Simulator right-hand-drive visual concept reference showing infotainment display, dual-dial instrument cluster, cognac leather seats, and coastal highway</string>
+    <string name="cd_toggle_callouts">Toggle architectural cockpit zone callouts</string>
+    <string name="cd_phase_boundary_shield">Strict Phase 0 boundary indicator</string>
+    <string name="cd_module_category">System module category icon</string>
+    <string name="cd_expand_module">Expand or collapse module technical specification</string>
+    <string name="cd_roadmap_phase">Development roadmap phase indicator</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "DXR Cockpit",
+  "description": "Phase 0 Master Project Foundation, Unity 3D/URP architecture scaffolding, visual reference guide, and Android architecture console for DXR Cockpit Simulator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

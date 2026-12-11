@@ -1,0 +1,65 @@
+{
+  "project": "DXR Cockpit Simulator",
+  "studio": "DXR Studios",
+  "phase": 0,
+  "unityTarget": {
+    "editorVersion": "6000.0 LTS (6000.0.48f1+)",
+    "urpVersion": "17.0.4",
+    "colorSpace": "Linear",
+    "scriptingBackend": "IL2CPP",
+    "targetArchitectures": ["ARM64"],
+    "graphicsApis": ["Vulkan", "OpenGLES3"],
+    "minSdkVersion": 29,
+    "targetSdkVersion": 36,
+    "ndkVersion": "r27c (27.2.12479018)",
+    "orientation": ["LandscapeLeft", "LandscapeRight"],
+    "androidPackageName": "com.dxrstudios.cockpitsimulator"
+  },
+  "urpQualityTiers": [
+    {
+      "name": "URP_Mobile_Low",
+      "renderPath": "ForwardPlus",
+      "renderGraph": true,
+      "hdr": false,
+      "msaa": 1,
+      "renderScale": 0.8,
+      "mainShadowResolution": 1024,
+      "shadowCascades": 1,
+      "shadowDistanceMeters": 35,
+      "maxAdditionalLights": 4,
+      "mirrorResolution": "256x128",
+      "mirrorRefreshHz": 30,
+      "targetFps": 30
+    },
+    {
+      "name": "URP_Mobile_Medium",
+      "renderPath": "ForwardPlus",
+      "renderGraph": true,
+      "hdr": true,
+      "msaa": 2,
+      "renderScale": 0.95,
+      "mainShadowResolution": 2048,
+      "shadowCascades": 2,
+      "shadowDistanceMeters": 60,
+      "maxAdditionalLights": 6,
+      "mirrorResolution": "384x192",
+      "mirrorRefreshHz": 30,
+      "targetFps": 60
+    },
+    {
+      "name": "URP_Mobile_High",
+      "renderPath": "ForwardPlus",
+      "renderGraph": true,
+      "hdr": true,
+      "msaa": 4,
+      "renderScale": 1.0,
+      "mainShadowResolution": 2048,
+      "shadowCascades": 3,
+      "shadowDistanceMeters": 90,
+      "maxAdditionalLights": 8,
+      "mirrorResolution": "512x256",
+      "mirrorRefreshHz": 60,
+      "targetFps": 60
+    }
+  ]
+}

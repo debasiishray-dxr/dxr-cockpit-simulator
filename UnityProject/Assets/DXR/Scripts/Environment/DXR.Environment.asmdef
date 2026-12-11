@@ -1,0 +1,16 @@
+{
+  "name": "DXR.Environment",
+  "rootNamespace": "DXR.Environment",
+  "references": [
+    "DXR.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

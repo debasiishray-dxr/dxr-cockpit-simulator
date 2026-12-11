@@ -63,19 +63,40 @@ namespace DXR.Cockpit.Editor
             CockpitValidationReport report = result.CockpitRig.ValidateIntegrity();
 
             bool saved = EditorSceneManager.SaveScene(scene, SceneOutputPath);
+            if (saved)
+            {
+                EnsureSceneInBuildSettings(SceneOutputPath);
+            }
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
             if (saved && report.IsValid)
             {
                 DxrLogger.Info(DxrLogCategory.Cockpit,
-                    $"Phase 1 scene saved to '{SceneOutputPath}'. {report.Summary}");
+                    $"Phase 1 scene saved to '{SceneOutputPath}' and registered in Build Settings. {report.Summary}");
             }
             else
             {
                 DxrLogger.Error(DxrLogCategory.Cockpit,
                     $"Phase 1 scene generation finished with issues (saved={saved}). {report.Summary}");
             }
+        }
+
+        private static void EnsureSceneInBuildSettings(string scenePath)
+        {
+            var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
+            for (int i = 0; i < scenes.Count; i++)
+            {
+                if (string.Equals(scenes[i].path, scenePath, StringComparison.OrdinalIgnoreCase))
+                {
+                    scenes[i].enabled = true;
+                    EditorBuildSettings.scenes = scenes.ToArray();
+                    return;
+                }
+            }
+
+            scenes.Insert(0, new EditorBuildSettingsScene(scenePath, true));
+            EditorBuildSettings.scenes = scenes.ToArray();
         }
 
         /// <summary>

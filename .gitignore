@@ -10,6 +10,7 @@
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 .DS_Store
+Thumbs.db
 /build
 /captures
 .externalNativeBuild
@@ -22,7 +23,15 @@ debug.keystore
 *.keystore
 *.p12
 
-# === Unity 3D (UnityProject/) ===
+# === Build Artifacts (Anywhere in Repository) ===
+*.apk
+*.aab
+*.obb
+*.symbols.zip
+*-il2cpp-symbols.zip
+*.unitypackage
+
+# === Unity 3D Generated Folders & Caches (UnityProject/) ===
 UnityProject/[Ll]ibrary/
 UnityProject/[Tt]emp/
 UnityProject/[Oo]bj/
@@ -32,14 +41,18 @@ UnityProject/[Ll]ogs/
 UnityProject/[Uu]ser[Ss]ettings/
 UnityProject/[Mm]emory[Cc]aptures/
 UnityProject/[Rr]ecordings/
+UnityProject/.utmp/
+UnityProject/Bee/
+UnityProject/.vs/
+UnityProject/.vscode/
+UnityProject/.idea/
+UnityProject/.gradle/
+UnityProject/.consulo/
+UnityProject/ExportedObj/
 UnityProject/Assets/AssetStoreTools*
 UnityProject/Assets/AddressableAssetsData/*/*.bin*
 UnityProject/Assets/StreamingAssets/aa.meta
 UnityProject/Assets/StreamingAssets/aa/*
-UnityProject/.vs/
-UnityProject/.gradle/
-UnityProject/ExportedObj/
-UnityProject/.consulo/
 UnityProject/*.csproj
 UnityProject/*.unityproj
 UnityProject/*.sln
@@ -58,8 +71,5 @@ UnityProject/*.pidb.meta
 UnityProject/*.pdb.meta
 UnityProject/*.mdb.meta
 UnityProject/sysinfo.txt
-UnityProject/*.apk
-UnityProject/*.aab
-UnityProject/*.unitypackage
 UnityProject/*.app
 UnityProject/crashlytics-build.properties

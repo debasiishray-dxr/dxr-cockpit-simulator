@@ -1,17 +1,23 @@
 # DXR Cockpit Simulator — Git LFS & Line Ending Policy
 * text=auto eol=lf
 
-# Unity YAML serialization (keep as text for readable diffs)
+# Unity YAML & Text Assets (keep as text for clean diffs)
 *.unity text
 *.prefab text
 *.mat text
+*.renderTexture text
 *.anim text
 *.controller text
 *.asset text
 *.meta text
 *.shader text
+*.shadergraph text
+*.shadersubgraph text
 *.hlsl text
 *.asmdef text
+*.inputactions text
+*.uxml text
+*.uss text
 *.cs text
 *.kt text
 *.kts text
@@ -44,3 +50,6 @@
 *.otf filter=lfs diff=lfs merge=lfs -text
 *.mp4 filter=lfs diff=lfs merge=lfs -text
 *.lighting filter=lfs diff=lfs merge=lfs -text
+*.aar filter=lfs diff=lfs merge=lfs -text
+*.so filter=lfs diff=lfs merge=lfs -text
+*.jar filter=lfs diff=lfs merge=lfs -text
